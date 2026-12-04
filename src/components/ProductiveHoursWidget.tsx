@@ -311,7 +311,7 @@ export default function ProductiveHoursWidget() {
               >
                 ?
               </span>
-              <div className="pointer-events-none absolute left-0 top-5 z-50 hidden w-64 rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--muted-foreground)] shadow-lg group-hover:block">
+              <div className="pointer-events-none absolute left-0 top-5 z-50 hidden w-64 border-2 border-[var(--border)] bg-[var(--card)] p-3 text-xs text-[var(--muted-foreground)] group-hover:block">
                 {t("chartDescription")}
               </div>
             </div>
@@ -354,8 +354,8 @@ export default function ProductiveHoursWidget() {
             </button>
 
             {showPopover && (
-              <div className="absolute right-0 top-10 z-50 w-72 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-lg">
-                <p className="mb-3 text-sm font-medium text-[var(--foreground)]">
+              <div className="absolute right-0 top-10 z-50 w-72 border-2 border-[var(--border)] bg-[var(--card)] p-4">
+                <p className="mb-3 font-pixel text-xs uppercase tracking-[0.12em] text-[var(--card-foreground)]">
                   {t("customPopoverTitle")}
                 </p>
                 <div className="flex flex-col gap-2">
@@ -371,7 +371,7 @@ export default function ProductiveHoursWidget() {
                           setCustomTo(new Date().toISOString().slice(0, 10));
                         }
                       }}
-                      className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]"
+                      className="mt-1 w-full border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]"
                     />
                   </label>
                   <label className="text-xs text-[var(--muted-foreground)]">
@@ -381,7 +381,7 @@ export default function ProductiveHoursWidget() {
                       value={customTo}
                       max={new Date().toISOString().slice(0, 10)}
                       onChange={(e) => setCustomTo(e.target.value)}
-                      className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]"
+                      className="mt-1 w-full border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-xs text-[var(--foreground)]"
                     />
                   </label>
                   {customError && (
@@ -391,7 +391,7 @@ export default function ProductiveHoursWidget() {
                   )}
                   <button
                     onClick={handleCustomApply}
-                    className="mt-2 w-full rounded-md bg-[var(--accent)] px-3 py-1 text-xs font-medium text-[var(--background)] transition-opacity hover:opacity-90"
+                    className="mt-2 w-full bg-[var(--accent)] px-3 py-1 text-xs font-medium text-[var(--accent-foreground)] transition-opacity hover:opacity-90"
                   >
                     {t("apply")}
                   </button>
@@ -459,9 +459,9 @@ export default function ProductiveHoursWidget() {
       </div>
 
       {loading ? (
-        <div className="h-[140px] animate-pulse rounded-lg bg-[var(--card-muted)]" />
+        <div className="h-[140px] animate-pulse bg-[var(--card-muted)]" />
       ) : error ? (
-        <div className="flex h-[140px] items-center rounded-lg border border-destructive/30 bg-destructive/10 px-4">
+        <div className="flex h-[140px] items-center border-2 border-destructive/30 bg-destructive/10 px-4">
           <p className="text-sm text-[var(--destructive)]">
             {error} {t("refreshPrompt")}
           </p>
@@ -550,7 +550,7 @@ export default function ProductiveHoursWidget() {
                         }}
                       >
                         <span
-                          className={`pointer-events-none absolute z-50 hidden whitespace-nowrap rounded-md bg-[var(--foreground)] px-2 py-1 text-[11px] text-[var(--background)] shadow-lg group-hover:block group-focus:block ${
+                          className={`pointer-events-none absolute z-50 hidden whitespace-nowrap border-2 border-[var(--border)] bg-[var(--tooltip)] px-2 py-1 text-[11px] text-[var(--tooltip-foreground)] group-hover:block group-focus:block ${
                             showTooltipBelow
                               ? "top-full mt-2"
                               : "bottom-full mb-2"

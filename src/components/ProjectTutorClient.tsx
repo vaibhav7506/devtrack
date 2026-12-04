@@ -45,7 +45,7 @@ async function postTutor(body: Record<string, string>) {
 }
 
 const inputClass =
-  "h-9 min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
+  "h-9 min-w-0 flex-1 border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]";
 
 export default function ProjectTutorClient() {
   const t = useTranslations("projectTutor");
@@ -194,7 +194,11 @@ export default function ProjectTutorClient() {
           placeholder={t("repoUrlPlaceholder")}
           className={inputClass}
         />
-        <Button type="submit" disabled={loading || !repoUrl.trim()}>
+        <Button
+          type="submit"
+          disabled={loading || !repoUrl.trim()}
+          className="rounded-none"
+        >
           {loading ? t("analyzing") : t("analyze")}
         </Button>
       </form>
@@ -202,7 +206,7 @@ export default function ProjectTutorClient() {
       {error && (
         <p
           role="alert"
-          className="mt-4 rounded-lg border border-[var(--destructive-muted-border)] bg-[var(--destructive-muted)] px-3 py-2 text-sm text-[var(--destructive)]"
+          className="mt-4 border-2 border-[var(--destructive-muted-border)] bg-[var(--destructive-muted)] px-3 py-2 text-sm text-[var(--destructive)]"
         >
           {error}
         </p>
@@ -214,14 +218,14 @@ export default function ProjectTutorClient() {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-16 animate-pulse rounded-xl bg-[var(--card-muted)]"
+              className="h-16 animate-pulse bg-[var(--card-muted)]"
             />
           ))}
         </div>
       )}
 
       {!loading && !hasResults && !error && (
-        <div className="mt-6 rounded-xl border border-dashed border-[var(--border)] px-6 py-10 text-center text-sm text-[var(--muted-foreground)]">
+        <div className="mt-6 border-2 border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-10 text-center text-sm text-[var(--muted-foreground)]">
           {t("emptyState")}
         </div>
       )}
@@ -231,7 +235,7 @@ export default function ProjectTutorClient() {
           <div
             role="tablist"
             aria-label={t("tabs.ariaLabel")}
-            className="mb-4 inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5"
+            className="mb-4 inline-flex border border-[var(--border)] bg-[var(--card)] p-0.5"
           >
             {TAB_CONFIG.map(({ id, icon: Icon }) => (
               <button
@@ -241,7 +245,7 @@ export default function ProjectTutorClient() {
                 aria-selected={activeTab === id}
                 onClick={() => setActiveTab(id)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
+                  "inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium transition-colors",
                   activeTab === id
                     ? "bg-[var(--control)] text-[var(--foreground)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -272,7 +276,7 @@ export default function ProjectTutorClient() {
               {questions ? (
                 LEVEL_CONFIG.map(({ id, dot }) => (
                   <section key={id} className="px-frame bg-[var(--card)] p-5">
-                    <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">
+                    <h2 className="mb-3 flex items-center gap-2 font-pixel text-xs uppercase tracking-[0.12em] text-[var(--card-foreground)]">
                       <span
                         className={cn("h-2 w-2 rounded-full", dot)}
                         aria-hidden="true"
@@ -315,7 +319,7 @@ export default function ProjectTutorClient() {
                   >
                     <div
                       className={cn(
-                        "max-w-[80%] whitespace-pre-wrap rounded-lg px-3 py-2 text-sm leading-relaxed",
+                        "max-w-[80%] whitespace-pre-wrap px-3 py-2 text-sm leading-relaxed",
                         msg.role === "user"
                           ? "bg-[var(--accent)] text-[var(--accent-foreground)]"
                           : "bg-[var(--control)] text-[var(--foreground)]"
@@ -326,7 +330,7 @@ export default function ProjectTutorClient() {
                   </div>
                 ))}
                 {chatLoading && (
-                  <div className="w-fit rounded-lg bg-[var(--control)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
+                  <div className="w-fit bg-[var(--control)] px-3 py-2 text-sm text-[var(--muted-foreground)]">
                     {t("chat.thinking")}
                   </div>
                 )}
@@ -354,6 +358,7 @@ export default function ProjectTutorClient() {
                   size="icon"
                   aria-label={t("chat.sendAria")}
                   disabled={chatLoading || !chatInput.trim()}
+                  className="rounded-none"
                 >
                   <Send aria-hidden="true" />
                 </Button>
